@@ -1,0 +1,277 @@
+:root {
+    --background: rgb(255, 254, 218);
+    --surface: hsl(262, 78%, 91%);
+    --primary: #8d2cfc;
+    --text: #333333;
+    --muted: #5e5e5e;
+    --dot-color: rgba(124, 101, 151, 0.22);
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+
+    background-color: var(--background);
+    background-image:
+        radial-gradient(
+            circle,
+            var(--dot-color) 1px,
+            transparent 1px
+        );
+    background-size: 20px 20px;
+}
+
+/* Project grid */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Individual project card */
+.project-card {
+    --card-color: #8d2cfc;
+    --card-bg: #ebd9ff;
+
+    background: var(--card-bg);
+    border: 2px solid var(--card-color);
+    border-radius: 16px;
+    padding: 28px;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.project-card h3,
+.project-card .project-tag {
+    color: var(--card-color);
+}
+
+.project-card p {
+    color: var(--text);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 5px 5px 0 var(--card-color);
+}
+
+/* Individual project themes */
+.project-card.purple {
+    --card-color: #8d2cfc;
+    --card-bg: #f2e8fd;
+}
+
+.project-card.green {
+    --card-color: #58ca91;
+    --card-bg: #dbfadb;
+}
+
+.project-card.orange {
+    --card-color: #ce7442;
+    --card-bg: #ffefcd;
+}
+
+.project-card.pink {
+    --card-color: #b34687;
+    --card-bg: #fbd9ed;
+}
+
+.project-card.blue {
+    --card-color: #4690b3;
+    --card-bg: #d5f9fc;
+}
+@media (max-width: 768px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Base layout */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #ded9bf;
+}
+
+h1, h2, h3 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    width: auto;
+    height: 55px;
+    max-width: 220px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* Main container */
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 6%;
+}
+
+section {
+    padding: 65px 0;
+}
+
+/* Hero */
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: center;
+    min-height: 480px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    margin: 10px 0;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--primary);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.hero-visual {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 18px;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.code-symbol {
+    font-size: 75px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    background: var(--primary);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Sections */
+.section-title {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.info-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 45px 0;
+    }
+}
+/* Language Switcher */
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.lang-btn {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 6px;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+    color: var(--primary);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}

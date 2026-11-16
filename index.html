@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sila | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    
+    <header>
+        <a href="#home" class="logo">
+            <img src="assets/logo.png" alt="Slashcoding Logo">
+        </a>
+
+        <nav>
+            <a href="#home" data-i18n="navHome">Home</a>
+            <a href="#about" data-i18n="navAbout">About</a>
+            <a href="#cv" data-i18n="navCV">CV</a>
+            <a href="#projects" data-i18n="navProjects">Projects</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+
+        <div class="language-switcher">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <span>/</span>
+            <button type="button" class="lang-btn" data-lang="de">DE</button>
+        </div>
+    </header>
+
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="subtitle" data-i18n="welcome">
+                    WELCOME TO MY PORTFOLIO
+                </p>
+
+                <h1 data-i18n="heroTitle">Hi, I'm Sila.</h1>
+
+                <h2 data-i18n="heroSubtitle">
+                    Media Informatics Student
+                </h2>
+
+                <p data-i18n="heroDescription">
+                    Interested in software development,
+                    web technologies and creative digital solutions.
+                </p>
+
+                <a href="#projects" class="button" data-i18n="explore">
+                    Explore Projects
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="code-symbol">&lt;/&gt;</div>
+                <p data-i18n="heroVisual">Design meets Development</p>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <p>
+                I'm studying Media Informatics at
+                Hochschule Emden/Leer.
+                I enjoy combining technology, design
+                and creative problem-solving.
+            </p>
+        </section>
+
+        <section id="cv">
+            <h2 class="section-title">My CV</h2>
+            <div class="info-card">
+                <h3>Education</h3>
+                <p>B.Sc. Media Informatics – Hochschule Emden/Leer</p>
+                <h3>Skills</h3>
+                <p>HTML, CSS, JavaScript, Python, Java, SQL</p>
+            </div>
+        </section>
+                
+        <section id="projects">
+            <h2 class="section-title">Project Archive</h2>
+
+            <div class="project-grid">
+                <article class="project-card orange">
+                    <span class="project-tag">WEB DEVELOPMENT</span>
+                    <h3>Restaurant Website</h3>
+                    <p>
+                        A website featuring a digital menu
+                        and content management.
+                    </p>
+                </article>
+
+                <article class="project-card green">
+                    <span class="project-tag">SOFTWARE</span>
+                    <h3>Job Application Tracker</h3>
+                    <p>
+                        A Python-based application
+                        management tool.
+                    </p>
+                </article>
+
+                <article class="project-card blue">
+                    <span class="project-tag">WEB APPLICATION</span>
+                    <h3>GameHub</h3>
+                    <p>
+                        A gaming platform with multiplayer
+                        lobbies and interactive features.
+                    </p>
+                </article>
+                <article class="project-card pink">
+                    <span class="project-tag">COMING SOON...</span>
+                    <h3>LOADING...</h3>
+                    <p>
+                        ...
+                    </p>
+                </article>
+            </div>
+        </section>
+    
+
+        <section id="contact">
+            <h2 class="section-title">Contact</h2>
+            <p>Interested in working together? Let's connect.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Silash. All rights reserved.</p>
+    </footer>
+    <script src="script.js" defer></script>
+</body>
+</html>
