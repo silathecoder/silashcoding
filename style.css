@@ -68,6 +68,11 @@ body {
     --card-bg: #dbfadb;
 }
 
+.project-card.yellow {
+    --card-color: #f9c542;
+    --card-bg: #fff9e6;
+}
+
 .project-card.orange {
     --card-color: #ce7442;
     --card-bg: #ffefcd;
