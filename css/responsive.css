@@ -1,0 +1,52 @@
+/* Mobile Ansicht */
+@media (max-width: 768px) {
+  /* Projektbilder: quadratischer Ausschnitt auf Mobilgeraeten */
+  .project-image, .project-placeholder {
+    aspect-ratio: 1 / 1;
+    margin-bottom: 14px;
+  }
+  .project-card { padding: 20px; }
+
+  /* Responsive Image via MediaQuery */
+  .logo img {
+    height: 40px;
+    max-width: 160px;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .main-nav > ul {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 45px 0;
+  }
+}
+
+/* Einstellungen fuer reduzierte Bewegung */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .switch-track,
+  .switch-thumb,
+  .main-nav .fa-chevron-down,
+  .project-card {
+    transition: none;
+  }
+}
+

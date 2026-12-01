@@ -1,6 +1,18 @@
-
 const translations = {
     en: {
+        educationDescription: "B.Sc. Media Informatics – Hochschule Emden/Leer",
+        webDevelopment: "WEB DEVELOPMENT",
+        webApplication: "WEB APPLICATION",
+        restaurantTitle: "Restaurant Website",
+        trackerTitle: "Job Application Tracker",
+        comingSoon: "COMING SOON...",
+        loading: "LOADING...",
+        startupTitle: "STARTUP: 3D PRINTING",
+        submenuWeb: "WebDev - Restaurant Website",
+        submenuApp: "Software - Job Application Tracker",
+        submenuGame: "WebApp - GameHub",
+        submenuStartup: "WebDev - Startup: 3D Printing",
+
         navHome: "Home",
         navAbout: "About",
         navCV: "CV",
@@ -27,10 +39,30 @@ const translations = {
         gamehubDescription: "A gaming platform with multiplayer lobbies and interactive features.",
 
         contactTitle: "Contact",
-        contactDescription: "Interested in working together? Let's connect."
+        contactDescription: "Interested in working together? Let's connect.",
+
+        legal_notice: "Legal Notice",
+        privacy_policy: "Privacy Policy",
+        terms_of_use: "Terms of Use",
+        disclaimer: "Disclaimer",
+        website_credits: "Website Credits",
+        footer_copyright: "© 2026 Silash Coding. All rights reserved."
     },
 
     de: {
+        educationDescription: "B.Sc. Medieninformatik – Hochschule Emden/Leer",
+        webDevelopment: "WEBENTWICKLUNG",
+        webApplication: "WEBANWENDUNG",
+        restaurantTitle: "Restaurant-Webseite",
+        trackerTitle: "Bewerbungsverwaltung",
+        comingSoon: "DEMNÄCHST...",
+        loading: "IN ENTWICKLUNG...",
+        startupTitle: "STARTUP: 3D-DRUCK",
+        submenuWeb: "Webentwicklung - Restaurant-Webseite",
+        submenuApp: "Software - Bewerbungsverwaltung",
+        submenuGame: "Webanwendung - GameHub",
+        submenuStartup: "Webentwicklung - Startup: 3D-Druck",
+
         navHome: "Startseite",
         navAbout: "Über mich",
         navCV: "Lebenslauf",
@@ -57,7 +89,14 @@ const translations = {
         gamehubDescription: "Eine Gaming-Plattform mit Multiplayer-Lobbys und interaktiven Funktionen.",
 
         contactTitle: "Kontakt",
-        contactDescription: "Interesse an einer Zusammenarbeit? Lass uns vernetzen."
+        contactDescription: "Interesse an einer Zusammenarbeit? Lass uns vernetzen.",
+
+        legal_notice: "Impressum",
+        privacy_policy: "Datenschutz",
+        terms_of_use: "Nutzungsbedingungen",
+        disclaimer: "Haftungsausschluss",
+        website_credits: "Website-Credits",
+        footer_copyright: "© 2026 Silash Coding. Alle Rechte vorbehalten."
     }
 };
 
@@ -93,3 +132,24 @@ document.querySelectorAll(".lang-btn").forEach(button => {
 
 const savedLanguage = localStorage.getItem("preferredLanguage");
 setLanguage(translations[savedLanguage] ? savedLanguage : "en");
+
+const themeSwitch = document.getElementById("theme-toggle");
+
+const systemDark = window.matchMedia(
+  "(prefers-color-scheme: dark)"
+).matches;
+
+const savedTheme = localStorage.getItem("theme");
+
+const initialTheme = savedTheme
+  ?? (systemDark ? "dark" : "light");
+
+document.documentElement.dataset.theme = initialTheme;
+themeSwitch.checked = initialTheme === "dark";
+
+themeSwitch.addEventListener("change", () => {
+  const theme = themeSwitch.checked ? "dark" : "light";
+
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("theme", theme);
+});

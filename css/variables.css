@@ -1,0 +1,76 @@
+/* Farbpalette: Hellmodus */
+:root {
+  --purple: #8d2cfc;
+  --purple-bg: #f2e8fd;
+  --green: #58ca91;
+  --green-bg: #dbfadb;
+  --yellow: #f9c542;
+  --yellow-bg: #fff9e6;
+  --orange: #ce7442;
+  --orange-bg: #ffefcd;
+  --pink: #b34687;
+  --pink-bg: #fbd9ed;
+  --blue: #4690b3;
+  --blue-bg: #d5f9fc;
+  --red: #c43d48;
+  --red-bg: #ffe5e8;
+  --white: #ffffff;
+  --black: #21132f;
+
+  --background: rgb(255, 254, 218);
+  --surface: hsl(262, 78%, 91%);
+  --primary: var(--purple);
+  --text: #333333;
+  --muted: #5e5e5e;
+  --dot-color: rgba(124, 101, 151, 0.22);
+  --border-color: #ded9bf;
+  --button-text: var(--white);
+
+  /* Theme-Switch */
+  --switch-track: #ded2ed;
+  --switch-thumb: var(--white);
+  --switch-border: rgb(0 0 0 / 6%);
+  --switch-shadow: rgb(0 0 0 / 15%);
+
+
+  color-scheme: light;
+
+}
+
+
+/* Farbpalette: Dunkelmodus */
+:root[data-theme="dark"] {
+  --purple: #bd8aff;
+  --purple-bg: #30243e;
+  --green: #79dca6;
+  --green-bg: #20372b;
+  --yellow: #f5d36b;
+  --yellow-bg: #3a321f;
+  --orange: #efa375;
+  --orange-bg: #3c2b22;
+  --pink: #e58bbc;
+  --pink-bg: #3b2533;
+  --blue: #81c9e8;
+  --blue-bg: #20333d;
+  --red: #f58b93;
+  --red-bg: #3d2429;
+  --white: #ffffff;
+  --black: #21132f;
+
+  --background: rgb(49, 49, 49);
+  --surface: hsl(260, 9%, 20%);
+  --primary: #b981ff;
+  --text: #eeeaf2;
+  --muted: #b9b0c2;
+  --dot-color: rgba(175, 145, 209, 0.22);
+  --border-color: #615b53;
+  --button-text: var(--black);
+
+  /* Theme-Switch */
+  --switch-track: #51465f;
+  --switch-thumb: var(--white);
+  --switch-border: rgb(255 255 255 / 10%);
+  --switch-shadow: rgb(0 0 0 / 30%);
+
+  color-scheme: dark;
+}

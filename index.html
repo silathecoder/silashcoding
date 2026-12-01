@@ -1,36 +1,77 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sila | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/responsive.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Externe JavaScript-Bibliothek: Font Awesome -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
 </head>
 <body>
 
     
     <header>
         <a href="#home" class="logo">
-            <img src="assets/logo.png" alt="Slashcoding Logo">
+            <picture class="logo-dark">
+                <source type="image/jxl" srcset="assets/logo_dark_88.jxl 88w, assets/logo_dark_176.jxl 176w, assets/logo_dark_352.jxl 352w" sizes="(max-width: 768px) 63px, 87px">
+                <source type="image/webp" srcset="assets/logo_dark_88.webp 88w, assets/logo_dark_176.webp 176w, assets/logo_dark_352.webp 352w" sizes="(max-width: 768px) 63px, 87px">
+                <img src="assets/logo_dark.png" alt="Silash Coding">
+            </picture>
+            <picture class="logo-light">
+                <source type="image/jxl" srcset="assets/logo_light_88.jxl 88w, assets/logo_light_176.jxl 176w, assets/logo_light_352.jxl 352w" sizes="(max-width: 768px) 63px, 87px">
+                <source type="image/webp" srcset="assets/logo_light_88.webp 88w, assets/logo_light_176.webp 176w, assets/logo_light_352.webp 352w" sizes="(max-width: 768px) 63px, 87px">
+                <img src="assets/logo_light.png" alt="Silash Coding">
+            </picture>
         </a>
 
-        <nav>
-            <a href="#home" data-i18n="navHome">Home</a>
-            <a href="#about" data-i18n="navAbout">About</a>
-            <a href="#cv" data-i18n="navCV">CV</a>
-            <a href="#projects" data-i18n="navProjects">Projects</a>
-            <a href="#contact" data-i18n="navContact">Contact</a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><i class="fa-solid fa-house"></i><a href="#home" data-i18n="navHome">Home</a></li>
+                <li><i class="fa-solid fa-user"></i><a href="#about" data-i18n="navAbout">About</a></li>
+                <li><i class="fa-solid fa-file-alt"></i><a href="#cv" data-i18n="navCV">CV</a></li>
+                <li><i class="fa-solid fa-folder"></i><a href="#projects">
+                        <span data-i18n="navProjects">Projects</span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </a>
+                    <ul class = "submenu">
+                        <li><a href="#web" data-i18n="submenuWeb">WebDev - Restaurant Website</a></li>
+                        <li><a href="#app" data-i18n="submenuApp">Software - Job Application Tracker</a></li>
+                        <li><a href="#game" data-i18n="submenuGame">WebApp - GameHub</a></li>
+                        <li><a href="#startup" data-i18n="submenuStartup">WebDev - Startup: 3D Printing</a></li>
+                    </ul>
+                </li>
+                <li><i class="fa-solid fa-envelope"></i><a href="#contact" data-i18n="navContact">Contact</a></li>
+            </ul>
+            
         </nav>
 
         <div class="language-switcher">
             <button type="button" class="lang-btn active" data-lang="en">EN</button>
             <span>/</span>
             <button type="button" class="lang-btn" data-lang="de">DE</button>
+            
         </div>
+        <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode">
+            <span class="switch-track" aria-hidden="true">
+                <span class="switch-thumb"></span>
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/>
+                </svg>
+            </span>
+        </label>
     </header>
 
 
@@ -64,8 +105,8 @@
         </section>
 
         <section id="about">
-            <h2 class="section-title">About Me</h2>
-            <p>
+            <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
+            <p data-i18n="aboutDescription">
                 I'm studying Media Informatics at
                 Hochschule Emden/Leer.
                 I enjoy combining technology, design
@@ -74,75 +115,126 @@
         </section>
 
         <section id="cv">
-            <h2 class="section-title">My CV</h2>
+            <h2 class="section-title" data-i18n="cvTitle">My CV</h2>
             <div class="info-card">
-                <h3>Education</h3>
-                <p>B.Sc. Media Informatics – Hochschule Emden/Leer</p>
-                <h3>Skills</h3>
+                <h3 data-i18n="education">Education</h3>
+                <p data-i18n="educationDescription">B.Sc. Media Informatics – Hochschule Emden/Leer</p>
+                <h3 data-i18n="skills">Skills</h3>
                 <p>HTML, CSS, JavaScript, Python, Java, SQL</p>
             </div>
         </section>
                 
         <section id="projects">
-            <h2 class="section-title">Project Archive</h2>
+            <h2 class="section-title" data-i18n="projectsTitle">Project Archive</h2>
 
             <div class="project-grid">
-                <article class="project-card orange">
-                    <span class="project-tag">WEB DEVELOPMENT</span>
-                    <h3>Restaurant Website</h3>
-                    <p>
+                <article id="web" class="project-card orange">
+                    <!-- Responsive Projektillustration: Art Direction und Srcset -->
+                    <picture class="project-picture">
+                        <source media="(max-width: 768px)" type="image/webp"
+                                srcset="assets/projects/restaurant-mobile-320.webp 320w, assets/projects/restaurant-mobile-512.webp 512w"
+                                sizes="calc(88vw - 44px)">
+                        <img class="project-image" src="assets/projects/restaurant-desktop-640.webp"
+                             srcset="assets/projects/restaurant-desktop-320.webp 320w, assets/projects/restaurant-desktop-640.webp 640w, assets/projects/restaurant-desktop-768.webp 768w"
+                             sizes="(max-width: 1200px) calc((88vw - 48px) / 3 - 60px), 276px"
+                             width="768" height="512" alt="" loading="lazy" decoding="async">
+                    </picture>
+                    <span class="project-tag" data-i18n="webDevelopment">WEB DEVELOPMENT</span>
+                    <h3 data-i18n="restaurantTitle">Restaurant Website</h3>
+                    <p data-i18n="restaurantDescription">
                         A website featuring a digital menu
                         and content management.
                     </p>
                 </article>
 
-                <article class="project-card green">
+                <article id="app" class="project-card green">
+                    <!-- Responsive Projektillustration: Art Direction und Srcset -->
+                    <picture class="project-picture">
+                        <source media="(max-width: 768px)" type="image/webp"
+                                srcset="assets/projects/tracker-mobile-320.webp 320w, assets/projects/tracker-mobile-512.webp 512w"
+                                sizes="calc(88vw - 44px)">
+                        <img class="project-image" src="assets/projects/tracker-desktop-640.webp"
+                             srcset="assets/projects/tracker-desktop-320.webp 320w, assets/projects/tracker-desktop-640.webp 640w, assets/projects/tracker-desktop-768.webp 768w"
+                             sizes="(max-width: 1200px) calc((88vw - 48px) / 3 - 60px), 276px"
+                             width="768" height="512" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <span class="project-tag">SOFTWARE</span>
-                    <h3>Job Application Tracker</h3>
-                    <p>
+                    <h3 data-i18n="trackerTitle">Job Application Tracker</h3>
+                    <p data-i18n="trackerDescription">
                         A Python-based application
                         management tool.
                     </p>
                 </article>
 
-                <article class="project-card blue">
-                    <span class="project-tag">WEB APPLICATION</span>
+                <article id="game" class="project-card blue">
+                    <!-- Responsive Projektillustration: Art Direction und Srcset -->
+                    <picture class="project-picture">
+                        <source media="(max-width: 768px)" type="image/webp"
+                                srcset="assets/projects/gamehub-mobile-320.webp 320w, assets/projects/gamehub-mobile-512.webp 512w"
+                                sizes="calc(88vw - 44px)">
+                        <img class="project-image" src="assets/projects/gamehub-desktop-640.webp"
+                             srcset="assets/projects/gamehub-desktop-320.webp 320w, assets/projects/gamehub-desktop-640.webp 640w, assets/projects/gamehub-desktop-768.webp 768w"
+                             sizes="(max-width: 1200px) calc((88vw - 48px) / 3 - 60px), 276px"
+                             width="768" height="512" alt="" loading="lazy" decoding="async">
+                    </picture>
+                    <span class="project-tag" data-i18n="webApplication">WEB APPLICATION</span>
                     <h3>GameHub</h3>
-                    <p>
+                    <p data-i18n="gamehubDescription">
                         A gaming platform with multiplayer
                         lobbies and interactive features.
                     </p>
                 </article>
                 <article class="project-card pink">
-                    <span class="project-tag">COMING SOON...</span>
-                    <h3>LOADING...</h3>
+                    <div class="project-placeholder" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+                    <span class="project-tag" data-i18n="comingSoon">COMING SOON...</span>
+                    <h3 data-i18n="loading">LOADING...</h3>
                     <p>
                         ...
                     </p>
                 </article>
-                <article class="project-card yellow">
-                    <span class="project-tag">STARTUP: 3D PRINTING</span>
-                    <h3>LOADING...</h3>
-                    <p>...</p>
+                <a href="https://lyra.hs-emden-leer.de:20030/" target="_blank" rel="noopener noreferrer" class="project-card-link">
+                    <article id="startup" class="project-card yellow">
+                    <!-- Responsive Projektillustration: Art Direction und Srcset -->
+                    <picture class="project-picture">
+                        <source media="(max-width: 768px)" type="image/webp"
+                                srcset="assets/projects/printing-mobile-320.webp 320w, assets/projects/printing-mobile-512.webp 512w"
+                                sizes="calc(88vw - 44px)">
+                        <img class="project-image" src="assets/projects/printing-desktop-640.webp"
+                             srcset="assets/projects/printing-desktop-320.webp 320w, assets/projects/printing-desktop-640.webp 640w, assets/projects/printing-desktop-768.webp 768w"
+                             sizes="(max-width: 1200px) calc((88vw - 48px) / 3 - 60px), 276px"
+                             width="768" height="512" alt="" loading="lazy" decoding="async">
+                    </picture>
+                        <span class="project-tag" data-i18n="webDevelopment">WEB DEVELOPMENT</span>
+                        <h3 data-i18n="startupTitle">STARTUP: 3D PRINTING</h3>
+                        <p data-i18n="loading">LOADING...</p>
+                    </article>
+                </a>
 
-                    <a href="https://lyra.hs-emden-leer.de:20030/"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                        Webseite ansehen →
-                    </a>
-                </article>
             </div>
         </section>
     
 
         <section id="contact">
-            <h2 class="section-title">Contact</h2>
-            <p>Interested in working together? Let's connect.</p>
+            <h2 class="section-title" data-i18n="contactTitle">Contact</h2>
+            <p data-i18n="contactDescription">Interested in working together? Let's connect.</p>
         </section>
     </main>
 
+    
     <footer>
-        <p>© 2026 Silash. All rights reserved.</p>
+        <p data-i18n="footer_copyright">
+            © 2026 Silash Coding. All rights reserved.
+        </p>
+
+        <nav class="legal-nav" aria-label="Legal navigation">
+            <ul>
+                <li><a href="impressum.html" data-i18n="legal_notice">Legal Notice</a></li>
+                <li><a href="datenschutz.html" data-i18n="privacy_policy">Privacy Policy</a></li>
+                <li><a href="terms.html" data-i18n="terms_of_use">Terms of Use</a></li>
+                <li><a href="disclaimer.html" data-i18n="disclaimer">Disclaimer</a></li>
+                <li><a href="credits.html" data-i18n="website_credits">Website Credits</a></li>
+            </ul>
+        </nav>
     </footer>
     <script src="script.js" defer></script>
 </body>

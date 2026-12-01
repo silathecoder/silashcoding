@@ -1,0 +1,193 @@
+/* Grundlayout */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--background);
+  background-image: radial-gradient(
+    circle,
+    var(--dot-color) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+}
+
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: center;
+  min-height: 480px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 70px);
+  margin: 10px 0;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.subtitle {
+  color: var(--primary);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.hero-visual {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 18px;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.code-symbol {
+  font-size: 75px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.button {
+  display: inline-block;
+  margin-top: 25px;
+  background: var(--primary);
+  color: var(--button-text);
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* Hauptinhalt */
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 6%;
+}
+
+/* Abschnitte */
+.section-title {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+/* Projektraster */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Karten beziehen ihre Farben aus der zentralen Palette */
+.project-card {
+  --card-color: var(--purple);
+  --card-bg: var(--purple-bg);
+
+  background: var(--card-bg);
+  border: 2px solid var(--card-color);
+  border-radius: 16px;
+  padding: 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+
+.project-card h3,
+.project-card .project-tag {
+  color: var(--card-color);
+}
+
+.project-card p {
+  color: var(--text);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 5px 5px 0 var(--card-color);
+}
+
+/* Farbauswahl pro Karte */
+.project-card.purple {
+  --card-color: var(--purple);
+  --card-bg: var(--purple-bg);
+}
+
+.project-card.green {
+  --card-color: var(--green);
+  --card-bg: var(--green-bg);
+}
+
+.project-card.yellow {
+  --card-color: var(--yellow);
+  --card-bg: var(--yellow-bg);
+}
+
+.project-card.orange {
+  --card-color: var(--orange);
+  --card-bg: var(--orange-bg);
+}
+
+.project-card.pink {
+  --card-color: var(--pink);
+  --card-bg: var(--pink-bg);
+}
+
+.project-card.blue {
+  --card-color: var(--blue);
+  --card-bg: var(--blue-bg);
+}
+
+.project-card.red {
+  --card-color: var(--red);
+  --card-bg: var(--red-bg);
+}
+
+.project-card-link {
+  text-decoration: none !important;
+  color: inherit;
+  display: block;
+}
+
+/* Projektbilder: responsive Vorschau */
+.project-picture { display: block; }
+.project-image, .project-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  object-fit: cover;
+}
+.project-image { height: auto; }
+.project-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px dashed var(--card-color);
+  color: var(--card-color);
+  font-size: 42px;
+}
+.project-card-link > .project-card { height: 100%; }
